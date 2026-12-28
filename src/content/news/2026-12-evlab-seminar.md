@@ -28,5 +28,9 @@ summary: KAIST·인천대학교·충남대학교 연구진과 학생 72명이 �
 
 센터는 이번 세미나에서 확인한 시험 수요를 바탕으로 입주기업과 외부기업을 위한 기술교육과 장비 실습 프로그램을 이어갈 계획입니다.
 
+### 세미나 포스터
+
+<img src="/media/news/evlab-seminar-2026-poster.jpg" alt="세미나 포스터" style="max-width:min(100%,520px)" />
+
 - [EV-LAB 소개 보기](/ev-lab/)
 - [Route330 기술고도화 사업 보기](/results/route330/)
