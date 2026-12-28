@@ -2,7 +2,7 @@
 title: 모빌리티 전동화 및 에너지 시스템 분야의 기술 동향과 전망
 date: 2026-12-21
 category: 교육·세미나
-image: /media/news/evlab-seminar-2026-audience.jpg
+image: /media/news/evlab-seminar-2026-talk1.jpg
 summary: KAIST·인천대학교·충남대학교 연구진과 학생 72명이 참여한 가운데 전동화·에너지 시스템 기술 세미나와 EV-LAB 탐방을 진행했습니다.
 ---
 
@@ -18,7 +18,12 @@ summary: KAIST·인천대학교·충남대학교 연구진과 학생 72명이 �
 - **전압 히스테리시스 정보를 활용한 리튬인산철 배터리의 상태 추정 기법**: 인천대학교 김우용 교수
 - **EV-LAB 모터 다이나모미터 시험 및 실증사례**: KAIST 최효서 박사과정
 
-![발표 모습](/media/news/evlab-seminar-2026-talk.jpg)
+<div class="photo-grid">
+<figure><img src="/media/news/evlab-seminar-2026-talk2.jpg" alt="KAIST 박기범 교수 발표" /><figcaption>KAIST 박기범 교수</figcaption></figure>
+<figure><img src="/media/news/evlab-seminar-2026-talk3.jpg" alt="충남대학교 김용훈 교수 발표" /><figcaption>충남대학교 김용훈 교수</figcaption></figure>
+<figure><img src="/media/news/evlab-seminar-2026-talk4.jpg" alt="인천대학교 김우용 교수 발표" /><figcaption>인천대학교 김우용 교수</figcaption></figure>
+<figure><img src="/media/news/evlab-seminar-2026-talk5.jpg" alt="KAIST 최효서 박사과정 발표" /><figcaption>KAIST 최효서 박사과정</figcaption></figure>
+</div>
 
 ### EV-LAB 탐방
 

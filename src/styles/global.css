@@ -37,6 +37,11 @@ section{padding-block:96px}
 .prose p{margin:0 0 16px}
 .prose a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
 .prose img{display:block;max-width:100%;height:auto;margin:24px 0;border-radius:14px}
+.prose .photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:24px 0}
+.prose .photo-grid figure{margin:0}
+.prose .photo-grid img{margin:0;width:100%}
+.prose .photo-grid figcaption{margin-top:6px;color:var(--text3);font-size:13px;text-align:center}
+@media(max-width:560px){.prose .photo-grid{grid-template-columns:1fr}}
 .prose h3{color:var(--text);font-size:20px;margin:32px 0 10px}
 
 /* ===== 헤더 ===== */
