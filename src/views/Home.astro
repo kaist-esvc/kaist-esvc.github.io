@@ -13,7 +13,7 @@ import projects from '../data/projects.json';
 import incubation from '../data/incubation.json';
 import equipment from '../data/equipment.json';
 import { photoNews } from '../lib/news';
-import { tr, href as L, statusLabel, type Lang } from '../lib/i18n';
+import { tr, href as L, type Lang } from '../lib/i18n';
 
 interface Props { lang?: Lang }
 const { lang = 'ko' } = Astro.props;
@@ -21,7 +21,6 @@ const en = lang === 'en';
 const t = (ko: string, eng: string) => (en ? eng : ko);
 
 const flagship = projects.filter((p) => p.flagship);
-const research = projects.filter((p) => !p.flagship && (p as any).kind !== '지원').slice(0, 3);
 const cases = incubation.cases.filter((c) => c.featured);
 const featured = equipment.filter((e) => e.featured);
 ---
@@ -91,31 +90,14 @@ const featured = equipment.filter((e) => e.featured);
     </div>
   </section>
 
-  <!-- 연구성과 요약 -->
+  <!-- 최근 논문 -->
   <section>
     <div class="wrap">
       <div class="sec-head reveal">
-        <div><h2 class="sec">{t('연구과제와 성과', 'Projects & publications')}</h2></div>
-        <a class="more" href={L(lang, '/results/')}>{t('전체 성과', 'All outputs')}</a>
+        <div><h2 class="sec">{t('최근 논문', 'Recent publications')}</h2></div>
+        <a class="more" href={L(lang, '/results/#publications')}>{t('전체 논문', 'All publications')}</a>
       </div>
-      <div class="grid-2 reveal" style="margin-top:40px;gap:40px">
-        <div>
-          <h3 class="col-h">{t('최근 논문', 'Recent publications')}</h3>
-          <PubList limit={3} lang={lang} />
-        </div>
-        <div>
-          <h3 class="col-h">{t('연구과제', 'Research projects')}</h3>
-          <div style="display:grid;gap:12px">
-            {research.map((p) => (
-              <a class="pcard" href={L(lang, `/results/${p.id}/`)}>
-                <b><span class:list={['st', p.status === '진행' ? 'on' : 'done']}>{statusLabel(p.status, lang)}</span>{tr(p, 'title', lang)}</b>
-                <span class="yr">{p.period}</span>
-                <span>{tr(p, 'sponsor', lang)}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
+      <div class="reveal" style="margin-top:24px"><PubList limit={4} lang={lang} /></div>
     </div>
   </section>
 
@@ -148,7 +130,6 @@ const featured = equipment.filter((e) => e.featured);
 .equip.hoverable li{cursor:pointer;transition:background .2s}
 .equip.hoverable li:hover,.equip.hoverable li.on{background:var(--surface)}
 .equip.hoverable li.on b{color:var(--accent)}
-.col-h{font-size:18px;margin:0 0 12px}
 @media(max-width:900px){.evlab-home{grid-template-columns:1fr}}
 </style>
 

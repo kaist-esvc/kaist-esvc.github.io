@@ -43,8 +43,12 @@
       "Up to ±16,000 rpm, acceleration ≥ 4,000 rpm/s",
       "Power analyzer: up to 1,200 Vdc, 5 mA – 1,000 A, power accuracy 0.2 % FS"
     ],
-    "image": "/media/evlab/motor-bench.jpg",
-    "fit": "contain"
+    "image": "/media/evlab/motor-cell.jpg",
+    "photos": [
+      { "src": "/media/evlab/motor-bench.jpg", "ratio": 0.75, "caption": "시험 모터 장착부", "captionEn": "Motor mounted on the test bench" },
+      { "src": "/media/evlab/motor-setup.jpg", "ratio": 1.28, "caption": "모터·인버터 시험 구성", "captionEn": "Motor and inverter test setup" },
+      { "src": "/media/evlab/motor-control-room.jpg", "ratio": 1.89, "caption": "운전실: 다이나모미터 제어 PC와 모터 에뮬레이터 PC", "captionEn": "Control room with the dynamometer and motor emulator PCs" }
+    ]
   },
   {
     "id": "motor-emulator",
