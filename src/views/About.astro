@@ -41,12 +41,17 @@ const axes = en ? [
     items: ['Route330 입주 기술창업기업의 기술고도화 지원', '공동 R&D·정부과제 기획과 시험장비 개방', '기업 유치·인큐베이팅으로 제주 모빌리티 산업 육성'],
   },
 ];
+// 연혁을 연도별로 묶습니다 (최근 연도가 위)
+const years = [...new Set(history.map((h) => h.date.slice(0, 4)))].sort().reverse()
+  .map((y) => ({ y, items: history.filter((h) => h.date.startsWith(y)).reverse() }));
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const month = (d: string) => { const m = Number(d.slice(5)); return m ? (en ? months[m - 1] : `${m}월`) : ''; };
 const mapUrl = en
   ? `https://www.google.com/maps/search/${encodeURIComponent('330 Cheomdan-ro, Jeju-si, Jeju-do')}`
   : `https://map.naver.com/p/search/${encodeURIComponent('제주시 첨단로 330')}`;
 ---
 <Base title={t('센터 소개', 'About')} lang={lang}>
-  <PageHead title={t('센터 소개', 'About the Center')}
+  <PageHead tone="about" title={t('센터 소개', 'About the Center')}
     links={[
       { href: '#greeting', label: t('인사말', 'Greeting') },
       { href: '#vision', label: t('비전 및 목표', 'Vision & goals') },
@@ -109,8 +114,13 @@ const mapUrl = en
   <section id="history">
     <div class="wrap">
       <h2 class="sec">{t('연혁', 'History')}</h2>
-      <ol class="timeline" style="margin-top:32px">
-        {history.slice().reverse().map((h) => <li><b>{h.date}</b><p>{tr(h, 'text', lang)}</p></li>)}
+      <ol class="years">
+        {years.map(({ y, items }) => (
+          <li>
+            <h3>{y}</h3>
+            <ul>{items.map((h) => <li><span>{month(h.date)}</span><p>{tr(h, 'text', lang)}</p></li>)}</ul>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
@@ -188,6 +198,16 @@ const mapUrl = en
 .goal h3{margin:16px 0 14px;font-size:19px;line-height:1.4}
 .goal ul{margin:0;padding-left:18px;color:var(--text2);font-size:15px}
 .goal li{margin-bottom:6px}
+.years,.years ul{list-style:none;margin:0;padding:0}
+.years{margin-top:32px}
+.years>li{display:grid;grid-template-columns:240px 1fr;border-top:1px solid var(--line);padding:26px 0}
+.years h3{margin:0;font-size:40px;line-height:1;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+.years>li:first-child h3{color:var(--accent)}
+.years ul{display:grid;gap:12px;padding-top:6px}
+.years ul li{display:grid;grid-template-columns:56px 1fr;gap:12px}
+.years span{color:var(--brand);font-weight:600;font-size:15px;line-height:1.7}
+.years p{margin:0;color:var(--text2);font-size:16px}
+@media(max-width:760px){.years>li{grid-template-columns:1fr;gap:12px}.years h3{font-size:30px}}
 .org{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
 .dir{display:flex;gap:22px;align-items:center}
 .dir img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:top;flex:none}

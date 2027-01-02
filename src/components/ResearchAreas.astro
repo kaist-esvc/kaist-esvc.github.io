@@ -1,5 +1,6 @@
 ---
-// 연구 영역 카드 3개(topics.json: 키워드 + 범위 한 줄 + 요약; 세부 topics는 숨김 페이지용) + 아래 '제주 실증' 띠
+// 연구 영역: 설계 → 제어 → 운영 → 제주 실증 을 하나의 흐름으로 보여줍니다.
+// 문구는 topics.json(키워드·범위·요약).
 // (상세 '연구·실증' 페이지는 내용이 갖춰질 때까지 숨김: src/pages/_research.astro)
 import topics from '../data/topics.json';
 import { tr, href, type Lang } from '../lib/i18n';
@@ -7,32 +8,61 @@ interface Props { lang?: Lang }
 const { lang = 'ko' } = Astro.props;
 const en = lang === 'en';
 ---
-<div class="grid-3">
-  {topics.map((a, i) => (
-    <div class="card area reveal" style={`transition-delay:${i * 0.08}s`}>
+<div class="flow reveal">
+  {topics.map((a) => (
+    <div class="stage">
+      <span class="node"></span>
       <h3>{en ? a.en : a.ko}</h3>
       <div class="scope">{tr(a, 'scope', lang)}</div>
       <p>{tr(a, 'summary', lang)}</p>
     </div>
   ))}
-</div>
-<div class="card validation reveal">
-  <div><h3>{en ? 'Validated in Jeju' : '제주 실증'}</h3></div>
-  <div>
-    {en
-      ? <p>Research results are tested at component and vehicle level at the Jeju EV-LAB, then validated again on Jeju's real roads and energy systems.</p>
-      : <p>연구 성과를 EV-LAB에서 부품과 실차 단위로 시험하고, 제주의 실제 도로와 에너지 환경에서 다시 검증합니다.</p>}
-    <div class="tags" style="margin-top:12px">
-      {en
-        ? <><span>EV-LAB testing · components & vehicles</span><span>Field validation · Jeju roads & energy</span></>
-        : <><span>EV-LAB 시험 · 부품·실차</span><span>현장 실증 · 제주 도로·에너지</span></>}
+  <div class="stage jeju">
+    <img src="/media/graphic/jeju-dusk.jpg" alt="" loading="lazy" />
+    <div class="in">
+      <h3>{en ? 'Validated in Jeju' : '제주 실증'}</h3>
+      <div class="scope">{en ? 'EV-LAB · Jeju roads & energy' : 'EV-LAB · 제주 도로·에너지'}</div>
+      <p>{en
+        ? "Tested at component and vehicle level at EV-LAB, then validated on Jeju's real roads and energy systems."
+        : 'EV-LAB에서 부품과 실차 단위로 시험하고, 제주의 실제 도로와 에너지 환경에서 다시 검증합니다.'}</p>
+      <a class="more" href={href(lang, '/ev-lab/')}>{en ? 'Explore EV-LAB' : 'EV-LAB 보기'}</a>
     </div>
   </div>
-  <a class="more" href={href(lang, '/ev-lab/')}>{en ? 'Explore EV-LAB' : 'EV-LAB 보기'}</a>
 </div>
+<div class="loop reveal"><span>{en ? 'Problems found in the field become new research questions' : '현장에서 발견한 문제는 다시 연구의 출발점이 됩니다'}</span></div>
 
 <style>
-.area h3{font-size:30px;margin:6px 0 6px}
-.area .scope{color:var(--accent);font-size:15px;font-weight:600;margin-bottom:14px}
-.area p{margin:0}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr}
+.stage{position:relative;padding-right:32px}
+/* 네 단계를 잇는 선 */
+.node{display:block;position:relative;height:14px;margin:44px 0 30px}
+.node::before{content:"";position:absolute;left:0;right:-32px;top:6px;height:2px;background:var(--brand)}
+.stage:nth-child(2) .node::before{background:linear-gradient(90deg,var(--brand),#39bcda)}
+.stage:nth-child(3) .node::before{background:linear-gradient(90deg,#39bcda,var(--accent))}
+.node::after{content:"";box-sizing:border-box;position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--brand)}
+.stage:nth-child(3) .node::after{border-color:#39bcda}
+.stage h3{font-size:34px;line-height:1.25;margin:0 0 6px}
+.scope{color:var(--accent);font-size:15px;font-weight:600;margin-bottom:12px}
+.stage p{margin:0;color:var(--text2);font-size:15.5px}
+.jeju{display:flex;align-items:flex-end;min-height:380px;padding:0;border-radius:20px;overflow:hidden;border:1px solid rgba(56,217,180,.45)}
+.jeju img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.jeju::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(6,16,25,.92) 68%)}
+.jeju .in{position:relative;z-index:1;padding:26px}
+.jeju p{color:#d2deec;margin-bottom:12px}
+.jeju .more{color:#fff}
+/* 실증에서 연구로 돌아오는 점선 */
+.loop{position:relative;height:44px;margin:0 20% 0 6px;border:2px dashed rgba(56,217,180,.45);border-top:0;border-radius:0 0 18px 18px;margin-top:18px}
+.loop::before{content:"";position:absolute;left:-7px;top:-5px;width:10px;height:10px;border-left:2px solid var(--accent);border-top:2px solid var(--accent);transform:rotate(45deg)}
+.loop span{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);background:var(--bg);padding:0 16px;color:var(--text2);font-size:15px;white-space:nowrap}
+@media(max-width:960px){
+  .flow{grid-template-columns:1fr;gap:0}
+  .stage:not(.jeju){padding:0 0 36px 34px}
+  .node{position:absolute;left:0;top:0;bottom:0;height:auto;width:14px;margin:0}
+  .node::before{left:6px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .jeju{min-height:360px}
+  .loop{height:auto;border:0;margin:16px 0 0}
+  .loop::before{content:none}
+  .loop span{position:static;transform:none;display:block;padding:0;white-space:normal}
+  .loop span::before{content:"↺ ";color:var(--accent)}
+}
 </style>

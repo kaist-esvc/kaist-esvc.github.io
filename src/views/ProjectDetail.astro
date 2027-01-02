@@ -22,7 +22,7 @@ const rows: [string, string][] = en
   : [['발주기관', p.sponsor], [p.kind === '지원' ? '사업기간' : '연구기간', p.period], ['사업비', p.budget], ['책임자', p.pi], ['비고', p.note]];
 ---
 <Base title={title} lang={lang}>
-  <PageHead label={`${p.kind === '지원' ? t('사업', 'Program') : t('연구과제', 'Project')} · ${statusLabel(p.status, lang)}`} title={title} />
+  <PageHead tone="results" label={`${p.kind === '지원' ? t('사업', 'Program') : t('연구과제', 'Project')} · ${statusLabel(p.status, lang)}`} title={title} />
 
   <section>
     <div class="wrap">

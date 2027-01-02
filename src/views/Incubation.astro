@@ -45,7 +45,7 @@ const support = en ? [
 const phases = ['incubation-1', 'incubation-2', 'incubation-3', 'route330'].map((id) => projects.find((p) => p.id === id)! as any);
 ---
 <Base title={t('기업육성', 'Startup Incubation')} lang={lang}>
-  <PageHead title={t('기업육성', 'Startup Incubation')}
+  <PageHead tone="incubation" title={t('기업육성', 'Startup Incubation')}
     lead={t('2018년부터 제주국제자유도시개발센터의 제주혁신성장센터에서 모빌리티·에너지, AI·딥테크, 제주특화산업 분야의 기술창업기업을 발굴하고, 기술 검증과 사업화를 지원해 왔습니다.',
       'Since 2018, we have scouted tech startups in mobility and energy, AI and deep tech, and Jeju-specialized industries at the Jeju Innovation Growth Center of the Jeju Free International City Development Center (JDC), supporting them from technology validation to commercialization.')}
     links={[

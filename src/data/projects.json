@@ -1,6 +1,7 @@
 [
   {
     "id": "glocal-lab",
+    "figure": "/media/news/glocal-consortium.jpg",
     "title": "이공분야 학술연구지원사업 글로컬랩 · 글로벌생산제조기술연구소",
     "titleEn": "Glocal Lab Program (Basic Research in Science & Engineering) · Global Manufacturing Technology Research Institute",
     "short": "글로컬랩 · 글로벌생산제조기술연구소",
@@ -19,6 +20,7 @@
   },
   {
     "id": "route330",
+    "figure": "/media/news/route330-concept.jpg",
     "kind": "지원",
     "title": "제주혁신성장센터 Route330 기술창업기업 기술고도화 사업",
     "titleEn": "Route330 Technology Advancement Program for Tech Startups, Jeju Innovation Growth Center",

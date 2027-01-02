@@ -9,7 +9,7 @@ const { item } = Astro.props;
 const { Content } = item;
 ---
 <Base title={item.title} description={item.summary}>
-  <div class="page-head">
+  <div class="page-head" data-tone="news">
     <div class="wrap">
       <a class="more back" href="/news/">소식 목록</a>
       <div class="label" style="margin-top:20px">{item.category}</div>

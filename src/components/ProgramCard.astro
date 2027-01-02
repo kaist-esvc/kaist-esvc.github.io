@@ -6,12 +6,15 @@ interface Props { p: any; href?: string; lang?: Lang }
 const { p, lang = 'ko' } = Astro.props;
 const en = lang === 'en';
 const link = Astro.props.href ?? L(lang, `/results/${p.id}/`);
+// 대표도(projects.json 의 figure)는 국문 그림이라 국문판에만 표시합니다.
+const fig = en ? undefined : p.figure;
 const rows = (en
   ? [['Sponsor', tr(p, 'sponsor', lang)], ['Period', p.period], ['Budget', budget(p.budget, lang)]]
   : [['발주기관', p.sponsor], ['기간', p.period], ['사업비', p.budget], ['책임자', p.pi]]
 ).filter(([, v]) => v) as [string, string][];
 ---
-<a class="program" href={link}>
+<a class:list={['program', { fig }]} href={link}>
+  {fig && <span class="figbox"><img src={fig} alt={`${p.short ?? p.title} 대표도`} loading="lazy" /></span>}
   <div class="in">
     <h3>{tr(p, 'short', lang) ?? tr(p, 'title', lang)}</h3>
     {p.summary && <p>{tr(p, 'summary', lang)}</p>}
@@ -23,6 +26,12 @@ const rows = (en
 </a>
 
 <style>
+.program.fig{flex-direction:column;align-items:stretch;background:#0a1826!important}
+.program.fig::after{content:none}
+.figbox{display:block;flex:none;aspect-ratio:5/3;background:#fff;overflow:hidden}
+.program.fig img{position:static;opacity:1;object-fit:contain}
+.program.fig:hover img{transform:none}
+.program.fig .in{padding-top:24px}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.22)}
 .facts div{display:flex;gap:10px;font-size:13.5px}
 .facts dt{opacity:.7;min-width:56px;flex:none}

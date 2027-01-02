@@ -51,7 +51,7 @@ const steps = en ? [
 ];
 ---
 <Base title="EV-LAB" lang={lang}>
-  <PageHead title={t('제주 EV-LAB', 'Jeju EV-LAB')}
+  <PageHead tone="evlab" title={t('제주 EV-LAB', 'Jeju EV-LAB')}
     lead={t('섀시 다이나모미터, 모터 다이나모미터, 배터리 팩·셀 시험장비를 갖춘 전동화자동차 시험시설입니다. 기업과 연구기관이 개발 시험, 검증, 시제품 제작에 이용할 수 있습니다.',
       'A test facility for electrified vehicles, equipped with a chassis dynamometer, an e-motor dynamometer and battery pack and cell testers. Companies and research institutes can use it for development testing, validation and prototyping.')}
     links={[{ href: '#equipment', label: t('시험장비', 'Equipment') }, { href: '#tests', label: t('시험 항목', 'Test capabilities') }, ...(users.length ? [{ href: '#users', label: t('이용 기관', 'Users') }] : []), { href: '#use', label: t('이용 안내', 'How to use') }]} />

@@ -1,8 +1,9 @@
 ---
-interface Props { label?: string; title: string; lead?: string; links?: { href: string; label: string }[] }
-const { label, title, lead, links = [] } = Astro.props;
+// 하위 페이지 머리. tone: 메뉴별 배경 색감 (색은 src/styles/global.css 의 '하위 페이지 머리')
+interface Props { label?: string; title: string; lead?: string; links?: { href: string; label: string }[]; tone?: 'about' | 'results' | 'evlab' | 'incubation' | 'news' | 'contact' }
+const { label, title, lead, links = [], tone = 'about' } = Astro.props;
 ---
-<div class="page-head">
+<div class="page-head" data-tone={tone}>
   <div class="wrap">
     {label && <div class="label">{label}</div>}
     <h1>{title}</h1>
