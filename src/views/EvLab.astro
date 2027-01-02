@@ -83,11 +83,6 @@ const steps = en ? [
               <p>{tr(e, 'desc', lang)}</p>
               <ul class="specs">{(tr(e, 'specs', lang) as string[]).map((s) => <li>{s}</li>)}</ul>
             </div>
-            {(e as any).photos && (
-              <div class="more-photos">
-                {(e as any).photos.map((ph: any) => <figure style={`flex:${ph.ratio} 1 0`}><img src={ph.src} alt={tr(ph, 'caption', lang)} loading="lazy" /><figcaption>{tr(ph, 'caption', lang)}</figcaption></figure>)}
-              </div>
-            )}
           </article>
         ))}
       </div>
@@ -161,11 +156,6 @@ const steps = en ? [
 .eq .ph.contain img{position:relative;object-fit:contain}
 .eq .ph.contain .bg{position:absolute;inset:0;object-fit:cover;filter:blur(18px) brightness(.55);transform:scale(1.15)}
 .eq .note{position:absolute;right:8px;bottom:8px;font-size:11px;background:rgba(0,0,0,.6);color:#fff;padding:2px 8px;border-radius:6px}
-.more-photos{grid-column:1/-1;display:flex;align-items:flex-start;gap:14px}
-.more-photos figure{margin:0;min-width:0}
-.more-photos img{width:100%;height:auto;border-radius:10px}
-.more-photos figcaption{margin-top:8px;color:var(--text2);font-size:14px;line-height:1.5}
-@media(max-width:700px){.more-photos{display:grid}}
 .eq h3{margin:6px 0 2px;font-size:22px}
 .maker{color:var(--accent);font-size:14px;font-weight:600;margin-bottom:10px}
 .eq p{margin:0 0 12px;color:var(--text2);font-size:15px}
