@@ -1,0 +1,22 @@
+{
+  "years": [
+    { "year": 2019, "companies": 11, "jobs": 40 },
+    { "year": 2020, "companies": 20, "jobs": 77 },
+    { "year": 2021, "companies": 28, "jobs": 130 },
+    { "year": 2022, "companies": 24, "jobs": 151 },
+    { "year": 2023, "companies": 24, "jobs": 184 },
+    { "year": 2024, "companies": 26, "jobs": 187 },
+    { "year": 2025, "companies": 48, "jobs": 285, "merged": true }
+  ],
+  "investmentTotal": { "amount": 2660, "span": "2021–2025" },
+  "cases": [
+    { "name": "라이드플럭스", "nameEn": "RideFlux", "field": "자율주행", "fieldEn": "Autonomous driving", "featured": true, "result": "시리즈 B 260억 원, 프리IPO 200억 원 투자유치", "resultEn": "Raised KRW 26 billion in Series B and KRW 20 billion in pre-IPO funding", "when": "2024 · 2025", "links": ["https://www.venturesquare.net/946566", "https://www.venturesquare.net/1029433"] },
+    { "name": "포엔", "nameEn": "POEN", "field": "사용후 배터리", "fieldEn": "Used EV batteries", "featured": true, "result": "아기유니콘 선정, 시리즈 B 390억 원 투자유치", "resultEn": "Selected as a Baby Unicorn; raised KRW 39 billion in Series B funding", "when": "2022 · 2024", "links": ["http://m.ihalla.com/article.php?aid=1671462000736055020", "https://www.venturesquare.net/955660"] },
+    { "name": "네이처모빌리티", "nameEn": "Nature Mobility", "field": "모빌리티 플랫폼", "fieldEn": "Mobility platform", "featured": true, "result": "아기유니콘에 이어 예비유니콘 선정", "resultEn": "Selected as a Baby Unicorn, then as a Pre-Unicorn", "when": "2022 · 2024", "links": ["https://www.venturesquare.net/857580", "https://www.venturesquare.net/955660"] },
+    { "name": "에바", "nameEn": "EVAR", "field": "전기차 충전", "fieldEn": "EV charging", "result": "CES 혁신상 2년 연속, 5개 수상", "resultEn": "Five CES Innovation Awards over two consecutive years", "when": "2022 · 2023", "links": ["https://www.electimes.com/news/articleView.html?idxno=311523"] },
+    { "name": "퓨처이브이", "nameEn": "Future EV", "field": "소형 전기트럭", "fieldEn": "Compact electric trucks", "result": "아기유니콘 선정", "resultEn": "Selected as a Baby Unicorn", "when": "2025", "links": ["https://www.venturesquare.net/973302"] },
+    { "name": "노타", "nameEn": "Nota AI", "field": "온디바이스 AI", "fieldEn": "On-device AI", "result": "코스닥 상장", "resultEn": "Listed on KOSDAQ", "when": "2025", "links": ["https://www.khan.co.kr/article/202511031039001"] },
+    { "name": "소프트베리", "nameEn": "Softberry", "field": "전기차 충전 플랫폼", "fieldEn": "EV charging platform", "result": "스케일업 TIPS 선정", "resultEn": "Selected for the Scale-up TIPS program", "when": "2025", "links": ["https://www.venturesquare.net/997741"] },
+    { "name": "에이투어스", "nameEn": "A2US", "field": "공기·수처리", "fieldEn": "Air and water treatment", "result": "딥테크 TIPS 선정", "resultEn": "Selected for the Deep-tech TIPS program", "when": "2025", "links": ["https://www.venturesquare.net/1008136"] }
+  ]
+}

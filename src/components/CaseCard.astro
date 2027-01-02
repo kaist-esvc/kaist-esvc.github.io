@@ -1,0 +1,23 @@
+---
+// 입주기업 성장 사례 카드. 데이터: src/data/incubation.json 의 cases
+import { tr, type Lang } from '../lib/i18n';
+interface Props { c: any; lang?: Lang }
+const { c, lang = 'ko' } = Astro.props;
+---
+<article class="card case">
+  <div class="field">{tr(c, 'field', lang)}</div>
+  <h3>{tr(c, 'name', lang)}</h3>
+  <p>{tr(c, 'result', lang)}</p>
+  <div class="foot"><span>{c.when}</span><span class="src">{c.links.map((u: string, i: number) => <a href={u} target="_blank" rel="noopener">{(lang === 'en' ? 'Press' : '관련 보도') + (c.links.length > 1 ? ` ${i + 1}` : '')}</a>)}</span></div>
+</article>
+
+<style>
+.case{display:flex;flex-direction:column;padding:24px}
+.field{color:var(--accent);font-size:13.5px;font-weight:600}
+.case h3{margin:4px 0 10px;font-size:21px}
+.case p{margin:0 0 18px;color:var(--text2);font-size:15.5px;line-height:1.6}
+.foot{margin-top:auto;display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--text2)}
+.src{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 10px}
+.foot a{color:var(--brand)}
+.foot a:hover{text-decoration:underline}
+</style>

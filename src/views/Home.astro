@@ -7,8 +7,10 @@ import ResearchAreas from '../components/ResearchAreas.astro';
 import ProgramCard from '../components/ProgramCard.astro';
 import PubList from '../components/PubList.astro';
 import NewsCard from '../components/NewsCard.astro';
+import CaseCard from '../components/CaseCard.astro';
 import ContactBand from '../components/ContactBand.astro';
 import projects from '../data/projects.json';
+import incubation from '../data/incubation.json';
 import equipment from '../data/equipment.json';
 import { photoNews } from '../lib/news';
 import { tr, href as L, statusLabel, type Lang } from '../lib/i18n';
@@ -20,6 +22,7 @@ const t = (ko: string, eng: string) => (en ? eng : ko);
 
 const flagship = projects.filter((p) => p.flagship);
 const research = projects.filter((p) => !p.flagship && (p as any).kind !== '지원').slice(0, 3);
+const cases = incubation.cases.filter((c) => c.featured);
 const featured = equipment.filter((e) => e.featured);
 ---
 <Base transparentHeader lang={lang}>
@@ -74,8 +77,22 @@ const featured = equipment.filter((e) => e.featured);
     </div>
   </section>
 
-  <!-- 연구성과 요약 -->
+  <!-- 기업육성 요약: src/data/incubation.json 에서 featured 인 사례 -->
   <section class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><h2 class="sec">{t('기업육성', 'Startup incubation')}</h2></div>
+        <a class="more" href={L(lang, '/incubation/')}>{t('육성 성과 보기', 'See outcomes')}</a>
+      </div>
+      <p class="lead reveal" style="margin-top:14px">{t('제주에서 모빌리티·에너지, AI·딥테크, 제주특화산업 분야의 기술창업기업을 발굴하고, 기술 검증과 사업화를 지원합니다.', 'In Jeju, we scout tech startups in mobility and energy, AI and deep tech, and local specialized industries, and support them from technology validation to commercialization.')}</p>
+      <div class="grid-3 reveal" style="margin-top:36px">
+        {cases.map((c) => <CaseCard c={c} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 연구성과 요약 -->
+  <section>
     <div class="wrap">
       <div class="sec-head reveal">
         <div><h2 class="sec">{t('연구과제와 성과', 'Projects & publications')}</h2></div>
@@ -104,7 +121,7 @@ const featured = equipment.filter((e) => e.featured);
 
   <!-- 소식 (국문만) -->
   {!en && (
-    <section>
+    <section class="alt">
       <div class="wrap">
         <div class="sec-head reveal">
           <div><h2 class="sec">소식</h2></div>

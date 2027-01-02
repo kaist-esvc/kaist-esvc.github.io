@@ -19,6 +19,7 @@ KAIST 친환경스마트자동차연구센터 홈페이지 소스입니다. Astr
 | 연구 영역·연구 주제 | `src/data/topics.json` |
 | EV-LAB 장비 | `src/data/equipment.json` |
 | EV-LAB 이용 기관 로고 · 활용 논문 | `src/data/evlab-users.json` · `src/data/evlab-papers.json` (논문 형식은 publications.json 과 같음, 발표·게재된 것만) |
+| 기업육성 성과·사례 | `src/data/incubation.json` (KAIST가 운영한 분야의 실적만. 다른 운영기관 실적은 합산하지 않습니다. `featured: true` 사례는 홈에도 표시. 투자유치는 총액만, 사례는 보도된 내용만 기사 링크와 함께. 공개 전 JDC 검토) |
 | 연혁 | `src/data/history.json` |
 | 구성원 | `src/data/people.json` |
 | 연락처·주소 | `src/data/site.json` |

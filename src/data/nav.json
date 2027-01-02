@@ -2,6 +2,7 @@
   { "href": "/about/", "label": "센터 소개", "labelEn": "About" },
   { "href": "/results/", "label": "연구성과", "labelEn": "Research" },
   { "href": "/ev-lab/", "label": "EV-LAB", "labelEn": "EV-LAB" },
+  { "href": "/incubation/", "label": "기업육성", "labelEn": "Incubation" },
   { "href": "/news/", "label": "소식", "koOnly": true },
   { "href": "/contact/", "label": "문의", "labelEn": "Contact" }
 ]

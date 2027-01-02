@@ -1,0 +1,157 @@
+---
+// 기업육성 (국문 / 영문 공통). 페이지 파일: src/pages/incubation.astro, src/pages/en/incubation.astro
+// 수치·사례: src/data/incubation.json
+// 집계 원칙: KAIST가 운영한 분야의 실적만 싣습니다. 2019–2023년 ICT 분야는 다른 기관이 운영했으므로 넣지 않습니다.
+//  - 기업 수·고용: 중장기 발전계획(안) 표 II-4·5의 AEV(KAIST) 열
+//  - 투자유치: 총액만 공개합니다. 연도별·기업별 내부 집계는 이 저장소에 넣지 마세요(저장소가 공개됨).
+//  - 사례: 언론에 보도된 내용만 싣고 links 에 기사 주소를 답니다.
+//  - 2025년(merged)은 ICT 분야까지 통합 운영한 해라 막대 색을 달리합니다.
+//  - 지원 실적: 사업연도 기준(2025 = 2025.05–2026.06). 새 사업연도가 끝나면 support 의 건수와 기간을 함께 갱신하세요.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CaseCard from '../components/CaseCard.astro';
+import ContactBand from '../components/ContactBand.astro';
+import data from '../data/incubation.json';
+import projects from '../data/projects.json';
+import { tr, href as L, type Lang } from '../lib/i18n';
+
+interface Props { lang?: Lang }
+const { lang = 'ko' } = Astro.props;
+const en = lang === 'en';
+const t = (ko: string, eng: string) => (en ? eng : ko);
+
+const first = data.years[0], last = data.years[data.years.length - 1];
+const inv = data.investmentTotal;
+const charts = [
+  { key: 'companies', title: t('입주기업', 'Resident companies'), head: t(`${first.companies}개사 → ${last.companies}개사`, `${first.companies} → ${last.companies}`), sub: `${first.year} → ${last.year}`, unit: t('단위: 개사', 'Companies') },
+  { key: 'jobs', title: t('입주기업 고용인원', 'Employees at resident companies'), head: t(`${first.jobs}명 → ${last.jobs}명`, `${first.jobs} → ${last.jobs}`), sub: `${first.year} → ${last.year}`, unit: t('단위: 명', 'People') },
+].map((c) => {
+  const rows = (data.years as any[]).filter((y) => y[c.key]).map((y) => ({ year: y.year, merged: y.merged, v: y[c.key] as number }));
+  const max = Math.max(...rows.map((r) => r.v));
+  return { ...c, rows: rows.map((r) => ({ ...r, h: (r.v / max) * 100, text: String(r.v) })) };
+});
+
+const support = en ? [
+  { t: 'Technical consulting', d: 'Each company is matched with experts who help solve its technical problems, on site where needed.', n: '47 cases of on-site support and consulting', y: '2025' },
+  { t: 'EV-LAB testing', d: 'Companies test motors, batteries and complete vehicles at the Jeju EV-LAB and use the data to improve products.', n: '156 uses by resident companies and outside organizations', y: '2022–2025' },
+  { t: 'Government R&D', d: 'We identify suitable calls and work with companies from planning and proposals to joint research.', n: '34 projects planned, proposed or carried out', y: '2022–2025' },
+  { t: 'Business support', d: 'Companies receive help with prototypes, certification, IP, legal matters and investor relations.', n: '58 support cases', y: '2022–2025' },
+] : [
+  { t: '기술자문', d: '기업별로 분야 전문가를 연결하고, 필요하면 현장을 찾아 기술 문제를 함께 풉니다.', n: '현장 기술지원·컨설팅 47건', y: '2025' },
+  { t: 'EV-LAB 시험', d: '모터·배터리부터 완성차까지 제주 EV-LAB에서 시험하고, 그 데이터로 제품을 개선합니다.', n: '입주기업·외부기관 활용 156건', y: '2022–2025' },
+  { t: '정부 R&D 연계', d: '기업에 맞는 과제를 찾아 기획과 제안부터 공동연구 수행까지 함께합니다.', n: '과제 기획·제안·수행 34건', y: '2022–2025' },
+  { t: '경영·사업화 지원', d: '시제품, 인증, 지식재산, 법무, 투자유치 준비를 지원합니다.', n: '기업지원 58건', y: '2022–2025' },
+];
+const phases = ['incubation-1', 'incubation-2', 'incubation-3', 'route330'].map((id) => projects.find((p) => p.id === id)! as any);
+---
+<Base title={t('기업육성', 'Startup Incubation')} lang={lang}>
+  <PageHead title={t('기업육성', 'Startup Incubation')}
+    lead={t('2018년부터 제주국제자유도시개발센터의 제주혁신성장센터에서 모빌리티·에너지, AI·딥테크, 제주특화산업 분야의 기술창업기업을 발굴하고, 기술 검증과 사업화를 지원해 왔습니다.',
+      'Since 2018, we have scouted tech startups in mobility and energy, AI and deep tech, and Jeju-specialized industries at the Jeju Innovation Growth Center of the Jeju Free International City Development Center (JDC), supporting them from technology validation to commercialization.')}
+    links={[
+      { href: '#outcomes', label: t('육성 성과', 'Outcomes') },
+      { href: '#cases', label: t('성장 사례', 'Success stories') },
+      { href: '#support', label: t('지원 내용', 'Support') },
+      { href: '#programs', label: t('수행 사업', 'Programs') },
+    ]} />
+
+  <section id="outcomes">
+    <div class="wrap">
+      <h2 class="sec">{t('육성 성과', 'Outcomes')}</h2>
+      <p class="lead">{t('2019년부터 우리 센터와 함께 성장해 온 입주기업들의 변화입니다.', 'How our resident companies have grown with us since 2019.')}</p>
+      <div class="charts">
+        {charts.map((c) => (
+          <figure class="card chart">
+            <figcaption><span class="ct">{c.title}</span><b>{c.head}</b><span class="cs">{c.sub}</span></figcaption>
+            <div class="unit">{c.unit}</div>
+            <ol class="bars">
+              {c.rows.map((r) => (
+                <li>
+                  <div class="plot"><span class="v">{r.text}</span><i class:list={{ merged: r.merged }} style={`height:${r.h * 0.86}%`}></i></div>
+                  <span class="x">{r.year}</span>
+                </li>
+              ))}
+            </ol>
+          </figure>
+        ))}
+      </div>
+      <ul class="legend">
+        <li><i></i>{t('모빌리티·에너지 분야 중심 운영 (2019–2024)', 'Mainly mobility and energy (2019–2024)')}</li>
+        <li><i class="merged"></i>{t('ICT 분야까지 통합 운영 (2025)', 'Combined operation including ICT (2025)')}</li>
+      </ul>
+      <div class="card inv">
+        <span class="ct">{t('입주기업 투자유치', 'Investment raised by resident companies')}</span>
+        <b>{t(`${inv.amount.toLocaleString()}억 원 이상`, `Over KRW ${inv.amount / 10} billion`)}</b>
+        <span class="cs">{t(`${inv.span} 합계`, `${inv.span} total`)}</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" class="alt">
+    <div class="wrap">
+      <h2 class="sec">{t('성장 사례', 'Success stories')}</h2>
+      <p class="lead">{t('우리 센터를 거쳐 갔거나 지금 함께하고 있는 기업들의 이야기입니다.', 'Milestones of companies that have worked with us, past and present.')}</p>
+      <div class="cases">{data.cases.map((c) => <CaseCard c={c} lang={lang} />)}</div>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="wrap">
+      <h2 class="sec">{t('지원 내용', 'How we support companies')}</h2>
+      <div class="sup">
+        {support.map((s) => <div class="card"><h3>{s.t}</h3><p>{s.d}</p><div class="n"><b>{s.n}</b><span>{s.y}</span></div></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="programs" class="alt">
+    <div class="wrap">
+      <h2 class="sec">{t('수행 사업', 'Programs')}</h2>
+      <div class="progs">
+        {phases.map((p) => (
+          <a class="pcard" href={L(lang, `/results/${p.id}/`)}>
+            <b><span class:list={['st', p.status === '진행' ? 'on' : 'done']}>{en ? (p.status === '진행' ? 'Ongoing' : 'Completed') : p.status}</span>{tr(p, 'title', lang)}</b>
+            <span class="yr">{p.period}</span>
+            <span>{tr(p, 'sponsor', lang)}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactBand lang={lang} />
+</Base>
+
+<style>
+.charts{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:32px}
+.chart{margin:0;display:flex;flex-direction:column;min-width:0}
+figcaption{display:grid;gap:2px}
+.ct{color:var(--text2);font-size:15px}
+figcaption b{font-size:26px;line-height:1.35;letter-spacing:-.01em}
+.inv{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin-top:24px}
+.inv b{font-size:26px;line-height:1.35}
+.cs,.unit{color:var(--text2);font-size:13.5px}
+.unit{margin-top:22px;font-size:12.5px}
+.bars{list-style:none;margin:6px 0 0;padding:0;display:flex}
+.bars li{flex:1;min-width:0;text-align:center}
+.plot{height:190px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid rgba(162,179,204,.4)}
+.plot i{display:block;width:100%;max-width:24px;border-radius:4px 4px 0 0;background:var(--brand2)}
+.v{font-size:13px;color:var(--text);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.x{display:block;margin-top:6px;font-size:12px;color:var(--text2)}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;margin:18px 0 0;padding:0;color:var(--text2);font-size:14px}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;background:var(--brand2)}
+.plot i.merged,.legend i.merged{background:#16a58f}
+.cases{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+.sup{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}
+.sup .card{display:flex;flex-direction:column}
+.sup h3{margin:0 0 8px;font-size:19px}
+.sup p{margin:0 0 18px;color:var(--text2);font-size:15.5px}
+.n{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.n span{color:var(--text2);white-space:nowrap}
+.progs{display:grid;gap:12px;margin-top:28px}
+@media(max-width:800px){.charts{grid-template-columns:1fr}}
+@media(max-width:1000px){.cases{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.sup{grid-template-columns:1fr}}
+@media(max-width:520px){.cases{grid-template-columns:1fr}}
+</style>
