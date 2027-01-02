@@ -14,5 +14,5 @@
   "addressLabEn": "Semiyang Building B 1–2F, Jeju Science Park",
   "description": "KAIST 친환경스마트자동차연구센터는 제주를 거점으로 전동화·지능형 모빌리티 기술을 연구하고, EV-LAB과 제주 현장에서 실증합니다.",
   "descriptionEn": "The KAIST Eco-friendly Smart Vehicle Research Center develops electrified and intelligent mobility technologies in Jeju and validates them at the Jeju EV-LAB and on Jeju roads.",
-  "noindex": true
+  "noindex": false
 }

@@ -31,7 +31,7 @@ const home = en ? '/en/' : '/';
   <meta name="description" content={description} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content="/media/hero/hero-1-poster.jpg" />
+  <meta property="og:image" content={new URL('/media/hero/hero-1-poster.jpg', Astro.site).href} />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
 </head>
